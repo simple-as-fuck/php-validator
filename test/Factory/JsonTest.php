@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+namespace Test\Factory;
+
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -11,10 +13,10 @@ use SimpleAsFuck\Validator\Factory\Json;
 final class JsonTest extends TestCase
 {
     #[DataProvider('dataMakeError')]
-    public function testMakeError(string $expectedErrorMessage, string $invalidContent): void
+    public function testMakeError(string $expectedErrorExpression, string $invalidContent): void
     {
         $this->expectException(\UnexpectedValueException::class);
-        $this->expectExceptionMessage($expectedErrorMessage);
+        $this->expectExceptionMessageMatches($expectedErrorExpression);
 
         Json::make($invalidContent, 'Test string')->nullable();
     }
@@ -25,9 +27,9 @@ final class JsonTest extends TestCase
     public static function dataMakeError(): array
     {
         return [
-            ['Test string must be valid json (Syntax error), invalid content: \'\'', ''],
-            ['Test string must be valid json (Syntax error), invalid content: \'kjdfhgroigiosdiugaeiufsabdv\'', 'kjdfhgroigiosdiugaeiufsabdv'],
-            ['Test string must be valid json (Syntax error), invalid content: \'kjdfhgroigiosdiugaeiufsabdvkjdfhgroigiosdiugaeiufsabdvkjdfhgroigiosdiugaeiufsabdvkjdfhgroigiosdiugaeiufsabdvkjdfhgroigiosdiugaeiufsabdvkjdfhgroigiosdiugaeiufsabdvkjdfhgroigiosdiugaeiufsabdvkjdfhgroigi\' (truncated)', 'kjdfhgroigiosdiugaeiufsabdvkjdfhgroigiosdiugaeiufsabdvkjdfhgroigiosdiugaeiufsabdvkjdfhgroigiosdiugaeiufsabdvkjdfhgroigiosdiugaeiufsabdvkjdfhgroigiosdiugaeiufsabdvkjdfhgroigiosdiugaeiufsabdvkjdfhgroigiosdiugaeiufsabdv'],
+            ['/^Test string must be valid json \(Syntax error.*\), invalid content: \'\'$/', ''],
+            ['/^Test string must be valid json \(Syntax error.*\), invalid content: \'kjdfhgroigiosdiugaeiufsabdv\'$/', 'kjdfhgroigiosdiugaeiufsabdv'],
+            ['/^Test string must be valid json \(Syntax error.*\), invalid content: \'kjdfhgroigiosdiugaeiufsabdvkjdfhgroigiosdiugaeiufsabdvkjdfhgroigiosdiugaeiufsabdvkjdfhgroigiosdiugaeiufsabdvkjdfhgroigiosdiugaeiufsabdvkjdfhgroigiosdiugaeiufsabdvkjdfhgroigiosdiugaeiufsabdvkjdfhgroigi\' \(truncated\)$/', 'kjdfhgroigiosdiugaeiufsabdvkjdfhgroigiosdiugaeiufsabdvkjdfhgroigiosdiugaeiufsabdvkjdfhgroigiosdiugaeiufsabdvkjdfhgroigiosdiugaeiufsabdvkjdfhgroigiosdiugaeiufsabdvkjdfhgroigiosdiugaeiufsabdvkjdfhgroigiosdiugaeiufsabdv'],
         ];
     }
 }

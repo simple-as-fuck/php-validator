@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+namespace Test\Factory;
+
 use GuzzleHttp\Psr7\Utils;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -19,10 +21,10 @@ final class JsonlTest extends TestCase
         array   $expectedData,
         string  $jsonl,
         bool    $allowInvalidJson = false,
-        ?string $expectedErrorMessage = null,
+        ?string $expectedErrorExpression = null,
     ): void {
-        if ($expectedErrorMessage !== null) {
-            $this->expectExceptionMessage($expectedErrorMessage);
+        if ($expectedErrorExpression !== null) {
+            $this->expectExceptionMessageMatches($expectedErrorExpression);
         }
 
         $data = [];
@@ -54,13 +56,13 @@ final class JsonlTest extends TestCase
             [[], ''],
             [[], '', true],
 
-            [[], ' ', false, 'stream content value 1 must be valid json (Syntax error), invalid content: \' \''],
+            [[], ' ', false, '/^stream content value 1 must be valid json \(Syntax error.*\), invalid content: \' \'$/'],
             [[1 => null], ' ', true],
-            [[], "\n", false, 'stream content value 1 must be valid json (Syntax error), invalid content: \'\''],
+            [[], "\n", false, '/^stream content value 1 must be valid json \(Syntax error.*\), invalid content: \'\'$/'],
             [[1 => null], "\n", true],
-            [[], "1\n{\"test\":5}\n fuck \n[8.9]", false, 'stream content value 3 must be valid json (Syntax error), invalid content: \' fuck \''],
+            [[], "1\n{\"test\":5}\n fuck \n[8.9]", false, '/^stream content value 3 must be valid json \(Syntax error.*\), invalid content: \' fuck \'$/'],
             [[1 => 1, (object)['test' => 5], null, [8.9]], "1\n{\"test\":5}\n fuck \n[8.9 ]", true],
-            [[], "5\n\n9", false, 'stream content value 2 must be valid json (Syntax error), invalid content: \'\''],
+            [[], "5\n\n9", false, '/^stream content value 2 must be valid json \(Syntax error.*\), invalid content: \'\'$/'],
             [[1 => 5, 2 => null, 3 => 9], "5\n\n9", true],
 
             [[1 => 1, 2 => 9], "1\n9"],
