@@ -41,13 +41,12 @@ final class Collection extends Rule
      */
     public function size(int $size): Rule
     {
-        /** @phpstan-ignore-next-line */
+        /** @phpstan-ignore-next-line return.type */
         return new Same(
             $this->exceptionFactory,
             $this->ruleChain(),
             $this->validated,
             $this->valueName,
-            /** @phpstan-ignore-next-line */
             new ArraySize(),
             $size,
             'array size'
@@ -66,7 +65,6 @@ final class Collection extends Rule
             $this->ruleChain(),
             $this->validated,
             $this->valueName,
-            /** @phpstan-ignore-next-line */
             new ArraySize(),
             new CastString(),
             $min,
@@ -87,7 +85,6 @@ final class Collection extends Rule
             $this->ruleChain(),
             $this->validated,
             $this->valueName,
-            /** @phpstan-ignore-next-line */
             new ArraySize(),
             new CastString(),
             $max,
